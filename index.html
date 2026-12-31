@@ -1,552 +1,764 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta name=viewport content="width=800">
-  <meta name="generator" content="HTML Tidy for Linux/x86 (vers 11 February 2007), see www.w3.org">
-  <style type="text/css">
-    /* Color scheme stolen from Sergey Karayev */
-    
-    a {
-      color: #1772d0;
-      text-decoration: none;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joymallya Chakraborty</title>
+  <meta name="description" content="Joymallya Chakraborty, Senior Applied Scientist at Amazon. Generative AI, multi-agent LLM systems, LLM fine-tuning (SFT, GRPO), quantization and efficient inference.">
+  <link rel="icon" type="image/png" href="images/Joy_Circle.png">
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic&amp;display=swap" rel="stylesheet" type="text/css">
+  <style>
+    :root {
+      --link: #1772d0;
+      --hover: #f09228;
+      --ink: #1f2328;
+      --ink2: #57606a;
+      --muted: #8c959f;
+      --rule: #e5e7eb;
+      --soft: #f5f8fc;
+      --hl: #ffffd0;
+      --card: #ffffff;
     }
-    
-    a:focus,
-    a:hover {
-      color: #f09228;
-      text-decoration: none;
-    }
-    
-    body,
-    td,
-    th,
-    tr,
-    p,
-    a {
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
       font-family: 'Lato', Verdana, Helvetica, sans-serif;
-      font-size: 14px
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: #fafafa;
     }
-    
-    strong {
-      font-family: 'Lato', Verdana, Helvetica, sans-serif;
-      font-size: 14px;
+    a { color: var(--link); text-decoration: none; }
+    a:hover, a:focus { color: var(--hover); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* top navigation */
+    nav.top {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250,250,250,.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--rule);
     }
-    
-    heading {
-      font-family: 'Lato', Verdana, Helvetica, sans-serif;
-      font-size: 22px;
+    nav.top .wrap { display: flex; gap: 22px; align-items: center; height: 52px; overflow-x: auto; white-space: nowrap; }
+    nav.top .brand { font-weight: 700; color: var(--ink); margin-right: auto; }
+    nav.top a { font-size: 14px; color: var(--ink2); }
+    nav.top a:hover { color: var(--hover); }
+
+    /* hero */
+    header.hero { padding: 44px 0 20px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 230px; gap: 36px; align-items: center; }
+    .hero h1 { font-size: 34px; font-weight: 400; margin: 0 0 4px; }
+    .hero .role { color: var(--ink2); font-size: 16px; margin: 0 0 14px; }
+    .hero p { margin: 0 0 12px; }
+    .hero img { width: 230px; height: 230px; border-radius: 50%; object-fit: cover; }
+    .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a {
+      border: 1px solid var(--rule); background: var(--card);
+      border-radius: 999px; padding: 4px 13px; font-size: 13.5px;
     }
-    
-    papertitle {
-      font-family: 'Lato', Verdana, Helvetica, sans-serif;
-      font-size: 14px;
-      font-weight: 700
+    .news {
+      background: var(--hl); border-radius: 8px; padding: 10px 14px; margin-top: 18px; font-size: 14px;
     }
-    
-    name {
-      font-family: 'Lato', Verdana, Helvetica, sans-serif;
-      font-size: 32px;
+
+    /* sections */
+    section { padding: 26px 0 8px; }
+    h2 {
+      font-size: 22px; font-weight: 400; margin: 0 0 6px;
+      padding-bottom: 6px; border-bottom: 1px solid var(--rule);
     }
-    
-    .one {
-      width: 160px;
-      height: 160px;
-      position: relative;
+    .lede { color: var(--ink2); margin: 8px 0 18px; }
+    h3 { font-size: 16px; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+
+    /* expertise grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px;
     }
-    
-    .two {
-      width: 160px;
-      height: 160px;
-      position: absolute;
-      transition: opacity .2s ease-in-out;
-      -moz-transition: opacity .2s ease-in-out;
-      -webkit-transition: opacity .2s ease-in-out;
+    .card .icon { font-size: 22px; line-height: 1; margin-bottom: 8px; }
+    .card p { margin: 0; color: var(--ink2); font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tags span {
+      background: var(--soft); color: #24527a; border-radius: 4px; padding: 1px 8px; font-size: 12.5px;
     }
-    
-    .fade {
-      transition: opacity .2s ease-in-out;
-      -moz-transition: opacity .2s ease-in-out;
-      -webkit-transition: opacity .2s ease-in-out;
+
+    /* project cards */
+    .group-title { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 10px; }
+    .project {
+      background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+      padding: 16px 20px; margin-bottom: 14px;
     }
-    
-    span.highlight {
-      background-color: #ffffd0;
+    .project-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+    .project-head h3 { font-size: 16.5px; }
+    .when { color: var(--muted); font-size: 13px; }
+    .project p { margin: 6px 0; }
+    .project ul { margin: 6px 0 4px; padding-left: 20px; }
+    .project li { margin: 3px 0; }
+    details.example {
+      margin-top: 10px; background: var(--soft); border-radius: 8px; padding: 8px 14px;
+    }
+    details.example summary { cursor: pointer; font-weight: 700; font-size: 14px; color: #24527a; }
+    details.example[open] summary { margin-bottom: 6px; }
+    details.example p, details.example li { font-size: 14px; }
+    .flow {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 4px; font-size: 13px;
+    }
+    .flow span.step { background: #eef4fc; border: 1px solid #d6e4f5; border-radius: 6px; padding: 3px 9px; }
+    .flow span.arrow { color: var(--muted); }
+    code, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; background: #f0f2f4; padding: 1px 5px; border-radius: 4px; }
+
+    /* publications */
+    .pub { display: grid; grid-template-columns: 150px 1fr; gap: 22px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .pub:last-child { border-bottom: 0; }
+    .pub img, .pub .thumb { width: 150px; height: 150px; object-fit: contain; border-radius: 8px; background: #fff; }
+    .thumb {
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      color: #fff; font-weight: 700; font-size: 15px; padding: 10px; line-height: 1.3;
+    }
+    .thumb small { font-weight: 400; font-size: 12px; opacity: .9; margin-top: 6px; }
+    .thumb.t1 { background: linear-gradient(135deg, #1772d0, #5aa9e6); }
+    .thumb.t2 { background: linear-gradient(135deg, #f09228, #f4b860); }
+    .papertitle { font-weight: 700; font-size: 15px; }
+    .venue { font-weight: 700; color: var(--ink2); font-size: 14px; }
+    .pub p { margin: 6px 0 0; font-size: 14px; color: var(--ink2); }
+    .badge { display: inline-block; background: var(--hl); color: #7a5b00; font-size: 12px; border-radius: 4px; padding: 0 6px; margin-left: 4px; }
+    .new { background: #e6f4ea; color: #1d7a4a; }
+    details.older summary { cursor: pointer; color: var(--link); margin: 10px 0; font-size: 14px; }
+
+    /* experience timeline */
+    .tl { border-left: 2px solid var(--rule); margin-left: 8px; padding-left: 20px; }
+    .tl-item { position: relative; padding: 4px 0 16px; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -27px; top: 10px; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--link); border: 2px solid #fafafa;
+    }
+    .tl-item p { margin: 2px 0; font-size: 14px; color: var(--ink2); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    ul.plain { padding-left: 18px; margin: 6px 0; }
+    ul.plain li { margin: 4px 0; font-size: 14px; }
+
+    footer { color: var(--muted); font-size: 12.5px; text-align: center; padding: 30px 0 40px; border-top: 1px solid var(--rule); margin-top: 30px; }
+
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero img { width: 160px; height: 160px; order: -1; }
+      .pub { grid-template-columns: 1fr; }
+      .pub img, .pub .thumb { width: 120px; height: 120px; }
+      .two-col { grid-template-columns: 1fr; }
     }
   </style>
-  <link rel="icon" type="image/png" href="images/seal_icon.png">
-  <title>Joymallya Chakraborty</title>
-  <meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
-  <link href='https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
 </head>
 
 <body>
-  <table width="800" border="0" align="center" cellspacing="0" cellpadding="0">
-    <tr>
-      <td>
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-            <td width="67%" valign="middle">
-              <p align="center">
-                <name>Joymallya Chakraborty</name>
-              </p>
-              <p>
-				I am a Senior Applied Scientist at <a href="https://www.amazon.science/">Amazon</a> in Seattle, where I have been working for over 4 years on large-scale machine learning problems involving Graph Neural Networks, Large Language Model fine-tuning, model distillation, agent-based systems, and RAG-based SOP automation. I completed my Ph.D. in Computer Science from <a href="https://www.ncsu.edu/">North Carolina State University</a>, under the supervision of Dr. <a href="https://timm.fyi/">Tim Menzies</a>. My doctoral research focused on identifying and mitigating algorithmic bias in machine learning models.
-				</p>
 
-				<p>
-				Prior to my Ph.D., I worked as a full-stack software developer at <a href="https://www.tcg-digital.com/">TCG Digital</a>. I received my bachelor's degree in Computer Science from <a href="http://www.jaduniv.edu.in/">Jadavpur University</a>. I have also completed research internships at <a href="https://www.intel.com/content/www/us/en/homepage.html">Intel Corporation</a> (Bellevue, WA), <a href="http://www.research.ibm.com/labs/watson/">IBM T.J. Watson Research Labs</a> (Yorktown Heights, NY), and <a href="https://www.amazon.science/">Amazon</a> (Seattle, WA).
-				</p>
-              <p align=center>
-                <a href="mailto:chkrjoymallya@gmail.com">Email</a> &nbsp/&nbsp
-                <a href="data/GC_Resume_2026.pdf">CV</a> &nbsp/&nbsp               
-                <a href="https://scholar.google.co.in/citations?hl=en&pli=1&user=Q9y62SEAAAAJ">Google Scholar</a> &nbsp/&nbsp
-                <a href="https://www.linkedin.com/in/joymallya-chakraborty-06b7bba7/"> LinkedIn </a> &nbsp/&nbsp
-                <a href="https://github.com/joymallyac"> GitHub </a> &nbsp/&nbsp
-                <a href="https://twitter.com/chkrjoymallya"> Twitter </a>
-              </p>
-            </td>
-            <td width="33%">
-              <img src="images/Joy_Circle.png" width = "250" height="250">
-            </td>
-          </tr>
-        </table>
-        <!-- <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-            <td width="100%" valign="middle">
-              <heading>Research</heading>
-              <p>
-                My research mainly focuses on solving real world problems in the software engineering field using data mining and artificial intelligence methods. Previously I worked on finding "discrimination" in social coding platform. Currently my research focus is on finding and mitigating algorithmic "bias" in machine learning models.
-              </p>
-            </td>
-          </tr>
-        </table> -->
+<nav class="top">
+  <div class="wrap">
+    <span class="brand">Joymallya Chakraborty</span>
+    <a href="#expertise">Expertise</a>
+    <a href="#amazon">Work at Amazon</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#more">Mentoring &amp; Service</a>
+  </div>
+</nav>
 
-        <table width="100%" align="center" border="0" cellpadding="20">
-			  <tr>
-			    <td width="50%" valign="top">
+<div class="wrap">
 
-			      <heading>Current or Past Mentees</heading>
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Joymallya Chakraborty</h1>
+        <p class="role">Senior Applied Scientist, Catalog Science, <a href="https://www.amazon.science/">Amazon</a> &middot; Seattle, WA</p>
+        <p>
+          I build large language model systems that run in production at Amazon scale. For almost five years at Amazon I have worked on
+          catalog integrity, fraud and abuse prevention. Today I lead the science for LLM systems that decide whether two product
+          listings describe the same item, check whether product data can be trusted, and explain the recommended changes to sellers.
+        </p>
+        <p>
+          My work covers generative AI and multimodal LLMs, multi-agent and LLM-as-a-judge frameworks, LLM post-training
+          (SFT, LoRA, GRPO with verifiable rewards), and efficient inference (small models, quantization, token budgeting).
+        </p>
+        <p>
+          I received my Ph.D. in Computer Science from <a href="https://www.ncsu.edu/">North Carolina State University</a> under
+          Dr. <a href="https://timm.fyi/">Tim Menzies</a>, where I worked on finding and reducing algorithmic bias in machine learning
+          software. Before that I was a software developer at <a href="https://www.tcg-digital.com/">TCG Digital</a> and studied Computer
+          Science at <a href="http://www.jaduniv.edu.in/">Jadavpur University</a>.
+        </p>
+        <div class="links">
+          <a href="mailto:chkrjoymallya@gmail.com">Email</a>
+          <a href="data/GC_Resume_2026.pdf">CV</a>
+          <a href="https://scholar.google.co.in/citations?hl=en&amp;pli=1&amp;user=Q9y62SEAAAAJ">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/joymallya-chakraborty-06b7bba7/">LinkedIn</a>
+          <a href="https://github.com/joymallyac">GitHub</a>
+          <a href="https://twitter.com/chkrjoymallya">Twitter</a>
+        </div>
+      </div>
+      <img src="images/Joy_Circle.png" alt="Joymallya Chakraborty">
+    </div>
+    <div class="news">
+      <b>2026:</b> Two new papers on reliable and efficient LLM inference:
+      <a href="https://arxiv.org/abs/2612.41823">answer-flip detection in greedy LLM inference</a> (NeurIPS 2026 Workshop) and
+      <a href="https://arxiv.org/abs/2610.18858">visual token budgeting for multi-image reasoning in multimodal LLMs</a> (Under NAACL Review).
+    </div>
+  </header>
 
-			      <ul style="margin-top:10px; font-family: inherit;">
-			        <li>Kewen Peng &mdash; Research Scientist, Meta (<a href="https://www.linkedin.com/in/kewen-peng-63093b200">LinkedIn</a>)</li>
-			        <li>Weiwei Gu &mdash; Phd Candidate, Arizona State University (<a href="https://weiweigu1998.github.io/">Website</a>)</li>
-			        <li>Qitao Tan &mdash; Phd Candidate, University of Georgia (<a href="https://www.linkedin.com/in/qitao-tan-524186277?trk=people-guest_people_search-card/">LinkedIn</a>)</li>
-			        <li>Avinash Kumar &mdash; Phd Candidate, UT Austin (<a href="https://www.linkedin.com/in/avinkumar2020">LinkedIn</a>)</li>
-			      </ul>
+  <!-- ===================== EXPERTISE ===================== -->
+  <section id="expertise">
+    <h2>Expertise</h2>
+    <p class="lede">What I work on, from research to production.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">&#10024;</div>
+        <h3>Generative AI &amp; multimodal LLMs</h3>
+        <p>Multi-stage LLM pipelines that read text, structured attributes and images across 10+ marketplaces and many languages, with prompt design driven by error analysis.</p>
+        <div class="tags"><span>Multimodal LLMs</span><span>Prompt engineering</span><span>Multilingual</span><span>RAG</span></div>
+      </div>
+      <div class="card">
+        <div class="icon">&#129302;</div>
+        <h3>Multi-agent frameworks</h3>
+        <p>Agent systems that follow standard operating procedures, chains of LLM judges that share evidence, and agent loops that write, review and refine their own rulebooks.</p>
+        <div class="tags"><span>GenAI agents</span><span>SOP grounding</span><span>LLM-as-a-judge</span><span>Meta-judges</span></div>
+      </div>
+      <div class="card">
+        <div class="icon">&#127919;</div>
+        <h3>Fine-tuning LLMs (SFT, GRPO)</h3>
+        <p>LoRA and supervised fine-tuning of open models such as Qwen, and GRPO-based reinforcement learning with verifiable rewards to fix specific error patterns found by error mining.</p>
+        <div class="tags"><span>LoRA</span><span>SFT</span><span>GRPO</span><span>RLVR</span><span>Distillation</span></div>
+      </div>
+      <div class="card">
+        <div class="icon">&#9889;</div>
+        <h3>Quantization &amp; efficient inference</h3>
+        <p>Post-training quantization and graph optimization of deep learning models, small fine-tuned models that replace large ones, visual token budgeting, and detecting non-deterministic answers in batched inference.</p>
+        <div class="tags"><span>PTQ</span><span>ONNX Runtime</span><span>vLLM</span><span>Small models</span></div>
+      </div>
+      <div class="card">
+        <div class="icon">&#128202;</div>
+        <h3>LLM evaluation &amp; measurement</h3>
+        <p>LLM judges calibrated with human audits, golden sets built from written SOPs, precision/recall operating points, and representative sampling for metrics at catalog scale.</p>
+        <div class="tags"><span>Golden sets</span><span>Error taxonomies</span><span>Shadow evaluation</span><span>Sampling</span></div>
+      </div>
+      <div class="card">
+        <div class="icon">&#9878;&#65039;</div>
+        <h3>Graph learning &amp; responsible AI</h3>
+        <p>Temporal graph networks on million-node seller relationship graphs, and (from my Ph.D.) methods to find and reduce bias in ML software, including an ACM SIGSOFT Distinguished Paper.</p>
+        <div class="tags"><span>Temporal GNNs</span><span>Fraud &amp; abuse</span><span>Fairness</span></div>
+      </div>
+    </div>
+  </section>
 
-			    </td>
-			  </tr>
-		</table>
+  <!-- ===================== AMAZON PROJECTS ===================== -->
+  <section id="amazon">
+    <h2>Work at Amazon</h2>
+    <p class="lede">
+    </p>
 
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-            <td>
-              <heading>Publication</heading>
-            </td>
-          </tr>
-        </table>
+    <div class="group-title">Catalog Science &middot; product identity and matching (2026 &ndash; present)</div>
 
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/llm.png" alt="prl" width="145" height="200"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://www.amazon.science/publications/detoxbench-benchmarking-large-language-models-for-multitask-fraud-abuse-detection">
-                  <papertitle>DetoxBench: Benchmarking large language models for multitask fraud & abuse detection</papertitle>
-                </a></p>       
-                <strong>Joymallya Chakraborty</strong>, Wei Xia, Anirban Majumder, Dan Ma, Naveed Janvekar
-                <br>  <strong> International Conference on Knowledge Discovery and Data Mining (KDD 2024) </strong> 
-                <p> We present a comprehensive benchmark suite designed to assess the performance of LLMs in identifying and mitigating fraudulent and abusive language across various real-world scenarios. Our benchmark encompasses a diverse set of tasks, including detecting spam emails, hate speech, misogynistic language, and more. We evaluated several state-of-the-art LLMs, including models from Anthropic, Mistral AI, and the AI21 family, to provide a comprehensive assessment of their capabilities in this critical domain. The results indicate that while LLMs exhibit proficient baseline performance in individual fraud and abuse detection tasks, their performance varies considerably across tasks, particularly struggling with tasks that demand nuanced pragmatic reasoning, such as identifying diverse forms of misogynistic language. These findings have important implications for the responsible development and deployment of LLMs in high-risk applications. Our benchmark suite can serve as a tool for researchers and practitioners to systematically evaluate LLMs for multi-task fraud detection and drive the creation of more robust, trustworthy, and ethically-aligned systems for fraud and abuse detection.
-                </p>
-              </p>
-            </td>
-          </tr>
+    <div class="project">
+      <div class="project-head">
+        <h3>An LLM pipeline for product identity and matching</h3>
+        <span class="when">Science owner, end to end</span>
+      </div>
+      <p>
+        When a seller lists an item, Amazon has to decide whether it is the same product as an existing catalog page, and whether
+        the data behind that decision can be trusted. I own the science for a multi-stage LLM pipeline that makes this decision
+        across 10+ marketplaces and many languages, for seller feeds, first- and third-party listings, and catalog-to-catalog duplicate checks.
+        The matcher reads both the text and the <b>product images</b> of each listing, so it can compare what the product looks like, not only what the listing says.
+      </p>
+      <div class="flow">
+        <span class="step">Data consistency &amp; completeness check</span><span class="arrow">&rarr;</span>
+        <span class="step">Candidate subsetting</span><span class="arrow">&rarr;</span>
+        <span class="step">Low-cost matching</span><span class="arrow">&rarr;</span>
+        <span class="step">Multimodal LLM matcher (text + images)</span><span class="arrow">&rarr;</span>
+        <span class="step">LLM judge &amp; metrics</span>
+      </div>
+      <ul>
+        <li>Each stage feeds the next, so a mistake early on spreads. I designed the role of each stage, how it is trained and how it is evaluated.</li>
+        <li>Models move from offline benchmarks to shadow traffic to production through gated dial-ups, with written SOPs that define a correct decision.</li>
+      </ul>
+      <details class="example">
+        <summary>Example: same product, even though many fields disagree</summary>
+        <p>A seller lists a pair of sunglasses. The catalog already has a page for it, written mostly in Spanish. Both listings have product images, taken from different angles.</p>
+        <table style="width:100%; border-collapse:collapse; font-size:13.5px; margin:6px 0 8px;">
+          <tr style="text-align:left; color:#57606a;"><th style="padding:4px 6px; border-bottom:1px solid #d6e4f5;">Field</th><th style="padding:4px 6px; border-bottom:1px solid #d6e4f5;">Seller listing</th><th style="padding:4px 6px; border-bottom:1px solid #d6e4f5;">Catalog page</th></tr>
+          <tr><td style="padding:4px 6px;">Title</td><td style="padding:4px 6px;">BrandX AB 1234 Matte Black 54/16/145 Men's Sunglasses</td><td style="padding:4px 6px;">BrandX Gafas de sol AB 1234 para hombre, talla 54/16/145</td></tr>
+          <tr><td style="padding:4px 6px;">Part number</td><td style="padding:4px 6px;">AB 1234</td><td style="padding:4px 6px;">778812</td></tr>
+          <tr><td style="padding:4px 6px;">Size</td><td style="padding:4px 6px;">54/16/145</td><td style="padding:4px 6px;">54</td></tr>
+          <tr><td style="padding:4px 6px;">Color</td><td style="padding:4px 6px;">Matte Black</td><td style="padding:4px 6px;">003 Matte Black</td></tr>
         </table>
+        <ul>
+          <li>A field-by-field rule sees a different part number, a different size string, a different color string and a title in another language, and calls it <b>no match</b>.</li>
+          <li>The matcher reads past the noise: <code>778812</code> is a retailer code while <code>AB 1234</code> is the manufacturer model, &ldquo;54&rdquo; is the lens width inside 54/16/145, &ldquo;003&rdquo; is a color code for matte black, and the Spanish title says the same thing.</li>
+          <li>The two photos are taken from different angles on different backgrounds, but both show the same rectangular matte black frame with dark lenses, which confirms the text. The matcher calls it a <b>match</b>.</li>
+        </ul>
+      </details>
+    </div>
 
+    <div class="project">
+      <div class="project-head">
+        <h3>Checking product data for inconsistency and incompleteness</h3>
+        <span class="when">Multilingual, image + text</span>
+      </div>
+      <p>
+        Before matching, an LLM checks whether a listing contradicts itself (title vs attributes vs images, or one language vs another)
+        and whether it is missing the attributes needed to identify the product. I led the move from English-only checks to
+        all locales, and the design that first finds the <b>identity-defining attributes</b> of a product and then focuses the checks on them.
+      </p>
+      <details class="example">
+        <summary>Example: what counts as a real problem</summary>
+        <ul>
+          <li>A T-shirt listing says <code>color: Red</code>, but the title says &ldquo;Navy Blue&rdquo; and the main image is blue. This is an <b>inconsistency</b> on an identity attribute, so it matters.</li>
+          <li>A phone case has no <code>compatible_phone_model</code>. For this product type that attribute defines what the product is, so the listing is <b>incomplete</b>.</li>
+          <li>The same phone case has no <code>material</code> value. That is a nice-to-have, not an identity gap, so it gets a low severity.</li>
+          <li>A listing in German and its English translation give different sizes. A cross-language check catches this, even though each language looks fine on its own.</li>
+        </ul>
+      </details>
+    </div>
 
-         <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/FairMask.jpg" alt="prl" width="145" height="200"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://ieeexplore.ieee.org/abstract/document/9951398">
-                  <papertitle>FairMask: Better Fairness via Model-based Rebalancing of Protected Attributes</papertitle>
-                </a></p>       
-                Kewen Peng, <strong>Joymallya Chakraborty</strong>, Tim Menzies
-                <br>  <strong> IEEE Transactions on Software Engineering (TSE) 2022</strong>            
-                  <p>FairMask is a model-based extrapolation method that is capable of both mitigating bias and explaining the cause behind it. In our FairMask approach, protected attributes are represented by models learned from the other independent variables (and these models offer extrapolations over the space between existing examples). We then use the extrapolation models to relabel protected attributes later seen in testing data or deployment time. Our approach aims to offset the biased predictions of the classification model by rebalancing the distribution of protected attributes. FairMask can achieve significantly better group and individual fairness (as measured in different metrics) than benchmark methods.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
+    <div class="project">
+      <div class="project-head">
+        <h3>Fine-tuning small LLMs to production quality (SFT, LoRA, GRPO)</h3>
+        <span class="when">Qwen models, PyTorch, Hugging Face</span>
+      </div>
+      <ul>
+        <li>Fine-tuned multilingual Qwen models with LoRA and SFT for product consistency judging and attribute matching. Precision improved from 78% to 96% at 80% recall on production traffic.</li>
+        <li>Applied GRPO with verifiable rewards to the attribute-level mismatch errors that error mining surfaced, improving matching accuracy by 7%.</li>
+        <li>Error-driven data curation: bucket model errors by pattern, then add training data for one gap per round while keeping earlier data, so the model learns the gap without forgetting.</li>
+        <li>Small fine-tuned models that come close to large-model quality at a fraction of the serving cost.</li>
+      </ul>
+      <details class="example">
+        <summary>Example: why a verifiable reward fits this task</summary>
+        <p>For an attribute comparison, the correct answer can be checked: either the model cited the attributes that really conflict, or it did not.
+        GRPO samples several answers per input and rewards the ones whose cited attributes match the golden label. This targets one error type
+        (for example, the model treating &ldquo;XL&rdquo; and &ldquo;Extra Large&rdquo; as different sizes) without retraining on everything.</p>
+      </details>
+    </div>
 
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/fairness_metrics.png" alt="prl" width="145" height="200"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://dl.acm.org/doi/10.1145/3585006">
-                  <papertitle>Fair Enough: Searching for Sufficient Measures of Fairness</papertitle>
-                </a></p>                
-                Suvodeep Majumder, <strong>Joymallya Chakraborty</strong>, Gina R Bai, Kathryn T Stolee, Tim Menzies
-                <br>  <strong> ACM Transactions on Software Engineering and Methodology (TOSEM) 2022 </strong>            
-                  <p> Testing machine learning software for ethical bias has become a pressing current concern. In response, recent research has proposed a plethora of new fairness metrics, for example, the dozens of fairness metrics in the IBM AIF360 toolkit. This raises the question: How can any fairness tool satisfy such a diverse range of goals? This paper shows that many of those fairness metrics effectively measure the same thing. Based on experiments using seven real-world datasets, we find that (a) 26 classification metrics can be clustered into seven groups, and (b) four dataset metrics can be clustered into three groups. Further, each reduced set may actually predict different things. Hence, it is no longer necessary (or even possible) to satisfy all fairness metrics.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
+    <div class="project">
+      <div class="project-head">
+        <h3>LLM-as-a-judge measurement for catalog quality metrics</h3>
+        <span class="when">Judges, meta-judges, human audits</span>
+      </div>
+      <p>
+        Catalog quality metrics, such as the false match rate, the false conflict rate and duplicate rates, used to come mostly from slow,
+        small human audits. I led the move to measurement by LLM judges, where human audits calibrate the judge and settle the cases where the
+        judge and the system disagree.
+      </p>
+      <ul>
+        <li>Designed judge prompts, label taxonomies and an offline meta-judge for error analysis.</li>
+        <li>Wrote the SOPs that define a correct decision for both judges and human auditors.</li>
+        <li>Chose operating points from precision/recall curves under business guardrails, and used stratified and distribution-preserving sampling to measure very large populations of product pairs.</li>
+        <li>Selected a representative baseline sample for a new catalog identity quality metric, and checked by repeated random draws that it matches the full population from typical items to the top 1%.</li>
+      </ul>
+      <details class="example">
+        <summary>Example: giving the judge the right rulebook</summary>
+        <p>A judge that is given the same prompt as the model it grades mostly asks &ldquo;did the model follow its prompt?&rdquo; and says yes.
+        Giving the judge the SOP that was used to label the golden set instead makes it hold the model to the same standard as the ground truth,
+        and it catches many more wrong answers.</p>
+      </details>
+    </div>
 
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/SSL.png" alt="prl" width="145" height="200"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://dl.acm.org/doi/abs/10.1145/3524491.3527305">
-                  <papertitle>Fair-SSL: Building fair ML Software with less data</papertitle>
-                </a></p>                
-                <strong> Joymallya Chakraborty</strong>, Suvodeep Majumder, Huy Tu
-                <br>  <strong> ICSE 2022 </strong>  (Fairware)            
-                  <p> Semi-supervised learning is a machine learning technique where, incrementally, labeled data is used to generate pseudo-labels for the rest of data (and then all that data is used for model training). In this work, we apply four popular semi-supervised techniques as pseudo-labelers to create fair classification models. Our framework, Fair-SSL, takes a very small amount (10\%) of labeled data as input and generates pseudo-labels for the unlabeled data. To the best of our knowledge, this is the first SE work where semi-supervised techniques are used to fight against ethical bias in SE ML models.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
+    <div class="group-title">Fraud &amp; Abuse Prevention (2022 &ndash; 2025)</div>
 
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/ACM_AWARD.png" alt="prl" width="145" height="200"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://dl.acm.org/doi/10.1145/3468264.3468537">
-                  <papertitle>Bias in Machine Learning Software: Why? How? What to do?</papertitle>
-                </a></p>                
-                <strong> Joymallya Chakraborty</strong>, Suvodeep Majumder, Tim Menzies
-                <br>  <strong> ESEC/FSE 2021 (ACM SIGSOFT Distinguished Paper Award Winner) </strong>            
-                  <p> This paper postulates that the root causes of bias are the prior decisions that affect- (a) what data was selected and (b) the labels assigned to those examples. Our Fair-SMOTE algorithm removes biased labels; and rebalances internal distributions such that based on sensitive attribute,  examples are equal in both positive and negative classes. On testing, it was seen that this method was just as effective at reducing bias as prior approaches. Further, models generated via Fair-SMOTE achieve higher performance (measured in terms of recall and F1) than other state-of-the-art fairness improvement algorithms.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
+    <div class="project">
+      <div class="project-head">
+        <h3>ARGUS: multi-agent bad-actor detection that follows SOPs</h3>
+        <span class="when">GenAI agents, LLMs, AWS Bedrock</span>
+      </div>
+      <p>
+        Traditional fraud models learn from historical patterns, so they miss new kinds of abuse, and human investigators still have to find
+        those cases by hand. Investigators work from written standard operating procedures (SOPs). ARGUS (Automated Risk Guardian Using SOPs)
+        is a multi-agent system that turns those SOPs into steps an LLM agent can check against real data, then investigates a seller the way
+        an investigator would.
+      </p>
+      <div class="flow">
+        <span class="step">SOP documents</span><span class="arrow">&rarr;</span>
+        <span class="step">Critical-path extraction agent</span><span class="arrow">&rarr;</span>
+        <span class="step">Feature-grounding agent</span><span class="arrow">&rarr;</span>
+        <span class="step">Critical-path evaluation agents</span><span class="arrow">&rarr;</span>
+        <span class="step">SOP summary agent</span><span class="arrow">&rarr;</span>
+        <span class="step">Holistic decision agent</span>
+      </div>
+      <ul>
+        <li><b>Critical-path extraction.</b> An agent reads each SOP and pulls out every decision path: a chain of criteria that, when all are met, leads to an action. It keeps going until it judges that no path is left.</li>
+        <li><b>Feature grounding.</b> A second agent maps each criterion to the data fields the system can actually query. A path that cannot be grounded at all is skipped, so the agent never guesses about data it does not have.</li>
+        <li><b>Hierarchical investigation.</b> One agent checks each grounded path against the seller's data and writes a short report. An SOP-level agent combines the path reports, and a final agent combines all SOP reports into one decision with its reasons.</li>
+        <li><b>Results.</b> On sellers labeled by expert investigators, ARGUS found far more bad actors than the earlier SOP-retrieval agent with the same SOPs and data, at similar precision. Removing the path extraction step, or giving the agent more tables, made it worse.</li>
+        <li><b>What we learned.</b> Agents are not yet at investigator level. The gap comes mostly from SOPs written for people, not machines, and from criteria that do not match the available data. Clear, structured instructions and closing that data gap matter more than giving the agent more data.</li>
+      </ul>
+      <details class="example">
+        <summary>Example: from SOP text to grounded checks (illustrative)</summary>
+        <p>SOP text: &ldquo;If criterion A holds and criterion B holds, and the account also shows C, take action X; otherwise, no action.&rdquo;</p>
+        <ul>
+          <li>The extraction agent writes the path <code>A &rarr; B &rarr; C &rarr; X</code>.</li>
+          <li>The grounding agent finds data fields for A and C but none for B, so the path is <b>partially evaluable</b> and B is reported as missing information.</li>
+          <li>The evaluation agent checks A and C on the seller's data, records the evidence for each, and recommends an action or flags the missing information.</li>
+        </ul>
+      </details>
+    </div>
 
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/Fair-knn.png" alt="prl" width="160" height="160"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://ieeexplore.ieee.org/document/9286091">
-                  <papertitle>Making Fair ML Software using Trustworthy Explanation</papertitle>
-                </a></p>                
-                <strong> Joymallya Chakraborty</strong>, Kewen Peng, Tim Menzies
-                <br>  <strong> ASE 2020 </strong> (NIER)              
-                  <p> Machine learning software is being used in many applications (finance, hiring, admissions, criminal justice) having a huge social impact. But sometimes the behavior of this software is biased and it shows discrimination based on some sensitive attributes such as sex, race, etc. Prior works concentrated on finding and mitigating bias in ML models. A recent trend is using instance-based model-agnostic explanation methods such as LIME to find out bias in the model prediction. Our work concentrates on finding shortcomings of current bias measures and explanation methods. We show how our proposed method based on K nearest neighbors can overcome those shortcomings and find the underlying bias of black-box models. Our results are more trustworthy and helpful for the practitioners. Finally, We describe our future framework combining explanation and planning to build fair software.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
+    <div class="project">
+      <div class="project-head">
+        <h3>Graph learning on million-scale seller relationship graphs</h3>
+        <span class="when">Temporal graph networks, PyTorch / DGL, LightGBM</span>
+      </div>
+      <p>
+        When a seller account is closed for fraud, the people behind it often open new accounts and try again. These accounts look normal on their own,
+        but they are connected to the closed account. I built a temporal graph model that finds them <b>before</b> they commit fraud.
+        The graph has <b>millions of nodes</b>: <b>sellers are the nodes</b>, and <b>relationships between sellers are the edges</b>, for example two
+        accounts that share a credit card, bank account, email, phone number, etc. Every edge has a timestamp, so the graph grows as new sellers register and existing ones change their details.
+      </p>
+      <svg viewBox="0 0 820 300" width="100%" style="max-width:820px; margin:10px 0 4px; background:#fbfcfe; border:1px solid #e5e7eb; border-radius:10px;" role="img" aria-label="Temporal seller relationship graph. A closed account is linked to related sellers. Older links are light, recent links are bold. One related seller with a burst of recent links back to the closed account is scored high risk; another with only an old link is scored low risk.">
+        <defs>
+          <filter id="gshadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000" flood-opacity=".18"/></filter>
+          <radialGradient id="gRed" cx="35%" cy="35%"><stop offset="0" stop-color="#f27a63"/><stop offset="1" stop-color="#c9372a"/></radialGradient>
+          <radialGradient id="gOrange" cx="35%" cy="35%"><stop offset="0" stop-color="#f7b25e"/><stop offset="1" stop-color="#e07f14"/></radialGradient>
+          <radialGradient id="gBlue" cx="35%" cy="35%"><stop offset="0" stop-color="#8cc4f0"/><stop offset="1" stop-color="#3f8fd6"/></radialGradient>
+          <radialGradient id="gGrey" cx="35%" cy="35%"><stop offset="0" stop-color="#e3e8ee"/><stop offset="1" stop-color="#b9c3ce"/></radialGradient>
+        </defs>
 
-        
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/Fairway.png" alt="prl" width="160" height="160"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://dl.acm.org/doi/abs/10.1145/3368089.3409697">
-                  <papertitle>Fairway: A way to build fair ML Software</papertitle>
-                </a></p>                
-                <strong> Joymallya Chakraborty</strong>, Suvodeep Majumder, Zhe Yu, Tim Menzies
-                <br>  <strong> ESEC/FSE 2020  </strong>               
-                  <p> Machine learning software is increasingly being used to make decisions that affect people's lives. But sometimes, the core part of this software (the learned model), behaves in a biased manner that gives undue advantages to a specific group of people (determined by sex, race, etc.). In this work, we a)explain how ground-truth bias in training data affects machine learning model fairness and how to find that bias in AI software, b)propose a methodFairwaywhich combines pre-processing and in-processing approach to remove ethical bias from training data and trained model. Our results show that we can find bias and mitigate bias in a learned model, without much damaging the predictive performance of that model. We propose that (1) testing for bias and (2) bias mitigation should be a routine part of the machine learning software development life cycle. Fairway offers much support for these two purposes.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>      
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/Bias.jpg" alt="prl" width="160" height="160"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://arxiv.org/abs/1905.05786">
-                  <papertitle>Software Engineering for Fairness: A Case Study with Hyperparameter Optimization</papertitle>
-                </a></p>                
-                <strong> Joymallya Chakraborty</strong>, Tianpei Xia, Fahmid M. Fahid, Tim Menzies
-                <br>  <strong> ASE 2019  </strong> (LBR Workshop)               
-                  <p> Machine learning software is increasingly being used to make decisions that affect people's lives.  Potentially,  the application of that software will result in fairer decisions because (unlike humans) machine learning software is not biased. However, recent results show that the software within many data mining packages exhibit "group discrimination"; i.e. their decisions are  inappropriately affected by  "protected attributes" (e.g., race, gender, age, etc.). This paper shows that making <strong> fairness </strong> as a goal during hyperparameter optimization can preserve the predictive power of a model learned from a data miner while also generates fairer results. To the best of  our knowledge, this is the first application  of hyperparameter optimization as a tool for software engineers to generate fairer software.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/LN.jpg" alt="prl" width="160" height="160"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://dl.acm.org/doi/abs/10.1145/3338906.3340450">
-                  <papertitle>Predicting Breakdowns in Cloud Services (with SPIKE)</papertitle>
-                </a></p>                
-                Jianfeng Chen, <strong> Joymallya Chakraborty</strong>, Tim Menzies, Philip Clark, Kevin Haverlock, Snehit  Cherian
-                <br>  <strong> ESEC/FSE 2019  </strong>              
-                  <p> Maintaining  web-services  is a mission-critical task. Any downtime of web-based  services means loss of revenue.  Worse, such down times can damage the reputation of an organization as a reliable service provider (and in the current competitive web services market, such a loss of reputation causes extensive loss of future revenue). To address this issue, we developed <strong> SPIKE </strong>,  a data mining tool which can predict upcoming service breakdowns,  half an hour into the future.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/social_model.png" alt="prl" width="160" height="160"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://arxiv.org/abs/1904.09954">
-                  <papertitle>Why Software Projects need Heroes</papertitle>
-                </a></p>                
-                Suvodeep Majumder, <strong> Joymallya Chakraborty</strong>, Amritanshu Agrawal, Tim Menzies
-                <br>                
-                  <p> A "hero" project is one where  80% or more of the contributions are made by the 20% of the developers. In the literature, such 	
-                  	projects are  deprecated since they might   cause bottlenecks 
-					in development and communication. This paper explores the effect of having heroes in a project, from a code quality perspective. 
-					After experimenting on <strong> 1100+ </strong> GitHub projects, we conclude that heroes are a very useful part of modern open source projects.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/Gender_Bias.png" alt="prl" width="160" height="160"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://ai.google/research/pubs/pub47860">
-                  <papertitle>Measuring the Effects of Gender Bias on GitHub</papertitle>
-                </a></p>                
-                Nasif Imtiaz, Justin Middleton, <strong> Joymallya Chakraborty</strong>, Neill Robson, Gina Bai, Emerson Murphy-Hill
-                <br>  <strong> ICSE 2019  </strong>               
-                  <p> Diversity, including gender diversity, is valued by many software development organizations, yet the field remains dominated by men. One reason for this lack of diversity is gender bias. In this paper, we study the effects of that bias by using an existing framework derived from the gender studies literature. We adapt the four main effects proposed in the framework by posing hypotheses about how they might manifest on GitHub, then evaluate those hypotheses quantitatively. While our results show that effects are largely invisible on the GitHub platform itself, there are still signals of women concentrating their work in fewer places and being more restrained in communication than men.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
-        
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/Spanning_Tree.png" alt="prl" width="160" height="160"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://link.springer.com/article/10.1007/s40747-018-0079-7">
-                  <papertitle>Algorithms for generating all possible spanning trees of a simple undirected connected graph: an extensive review</papertitle>
-                </a></p>                
-                Maumita Chakraborty, Sumon Chowdhury, <strong>Joymallya Chakraborty</strong>, Ranjan Mehera, Rajat Kumar Pal
-                <br>  <strong> Complex & Intelligent Systems (Springer),2018  </strong>               
-                  <p> Generation of all possible spanning trees of a graph is a major area of research in graph theory as the number of spanning trees of a graph increases exponentially with graph size. Several algorithms of varying efficiency have been developed since early 1960s by researchers around the globe. This article is an exhaustive literature survey on these algorithms, assuming the input to be a simple undirected connected graph of finite order, and contains detailed analysis and comparisons in both theoretical and experimental behavior of these algorithms.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
+        <!-- older links (light, dashed) -->
+        <g stroke="#c3cfdc" stroke-width="1.6" stroke-dasharray="5 4" fill="none">
+          <line x1="150" y1="150" x2="290" y2="235"/>
+          <line x1="290" y1="235" x2="430" y2="255"/>
+          <line x1="430" y1="255" x2="545" y2="215"/>
+          <line x1="150" y1="150" x2="85" y2="62"/>
+          <line x1="85" y1="62" x2="210" y2="42"/>
+          <line x1="430" y1="150" x2="545" y2="215"/>
+          <line x1="545" y1="215" x2="560" y2="110"/>
+        </g>
+        <!-- recent links (bold) -->
+        <g stroke="#e07f14" stroke-width="3" fill="none" stroke-linecap="round">
+          <line x1="150" y1="150" x2="300" y2="95"/>
+          <line x1="300" y1="95" x2="430" y2="150"/>
+          <line x1="300" y1="95" x2="420" y2="50"/>
+          <line x1="430" y1="150" x2="150" y2="150" stroke-opacity=".55"/>
+        </g>
 
-        
+        <!-- edge time labels -->
+        <g font-family="Lato, sans-serif" font-size="11" fill="#8c959f">
+          <text x="172" y="191" transform="rotate(31 172 191)"><tspan font-weight="700">signal3</tspan> · 2 years ago</text>
+          <text x="170" y="125" fill="#b5620c" transform="rotate(-20 170 125)"><tspan font-weight="700">credit card</tspan> · last week</text>
+          <text x="318" y="78" fill="#b5620c" transform="rotate(-20 318 78)"><tspan font-weight="700">signal2</tspan> · this week</text>
+          <text x="327" y="102" fill="#b5620c" font-size="10" transform="rotate(23 327 102)"><tspan font-weight="700">signal1</tspan> · this week</text>
+          <text x="232" y="146" fill="#b5620c"><tspan font-weight="700">bank account</tspan> · this week</text>
+          <text x="96" y="104" transform="rotate(54 96 104)">signal2</text>
+          <text x="128" y="46" transform="rotate(-9 128 46)">signal1</text>
+          <text x="470" y="178" transform="rotate(30 470 178)">signal3</text>
+        </g>
 
-         <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-            <td>
-              <heading>Industrial Experience</heading>
-            </td>
-          </tr>
-        </table>
+        <!-- nodes -->
+        <g filter="url(#gshadow)">
+          <circle cx="150" cy="150" r="27" fill="url(#gRed)"/>
+          <circle cx="300" cy="95" r="22" fill="url(#gOrange)" stroke="#c9372a" stroke-width="3"/>
+          <circle cx="290" cy="235" r="20" fill="url(#gOrange)"/>
+          <circle cx="430" cy="150" r="16" fill="url(#gBlue)"/>
+          <circle cx="420" cy="50" r="16" fill="url(#gBlue)"/>
+          <circle cx="430" cy="255" r="15" fill="url(#gGrey)"/>
+          <circle cx="545" cy="215" r="15" fill="url(#gGrey)"/>
+          <circle cx="560" cy="110" r="14" fill="url(#gGrey)"/>
+          <circle cx="85" cy="62" r="14" fill="url(#gGrey)"/>
+          <circle cx="210" cy="42" r="13" fill="url(#gGrey)"/>
+        </g>
+        <g font-family="Lato, sans-serif" text-anchor="middle" font-weight="700">
+          <text x="150" y="147" font-size="11" fill="#fff">closed</text>
+          <text x="150" y="160" font-size="11" fill="#fff">account</text>
+          <text x="300" y="99" font-size="12" fill="#fff">S2</text>
+          <text x="290" y="239" font-size="12" fill="#fff">S1</text>
+        </g>
 
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/amazon.png" alt="prl" width="160" height="160"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://www.amazon.science/">
-                  <papertitle> Applied Scientist Intern </papertitle>
-                </a></p>
-                <br> May 2021 - August 2021 (Seattle,WA)                
-                  <p> I worked as a member of the Abuse Prevention Science team to find emerging abuse on Amazon Product Detail Page. 
-                </p>
-              </p> 
-            </td>
-          </tr>
-        </table>
+        <!-- risk badges -->
+        <g font-family="Lato, sans-serif" font-size="12">
+          <rect x="250" y="16" width="104" height="24" rx="12" fill="#fdecea" stroke="#e7a59c"/>
+          <text x="302" y="32" text-anchor="middle" fill="#b3261e" font-weight="700">High risk 0.93</text>
+          <line x1="302" y1="40" x2="301" y2="72" stroke="#e7a59c" stroke-width="1.5"/>
+          <rect x="232" y="266" width="100" height="24" rx="12" fill="#e9f5ee" stroke="#9fd0b2"/>
+          <text x="282" y="282" text-anchor="middle" fill="#1d7a4a" font-weight="700">Low risk 0.08</text>
+        </g>
 
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/ibm-research-logo.jpg" alt="prl" width="160" height="160"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="http://www.research.ibm.com/labs/watson/">
-                  <papertitle>Doctorate Research Intern </papertitle>
-                </a></p>
-                <br> June 2020 - August 2020 (Yorktown Heights,NY)                
-                  <p> I worked on State Management & Persistence in a project called <a href="https://www.ibm.com/cloud/blog/announcements/ibm-mono2micro"> Mono2Micro </a> which converts Monolith applications to Microservices
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
+        <!-- legend -->
+        <g font-family="Lato, sans-serif" font-size="12" fill="#3d444d">
+          <rect x="620" y="22" width="186" height="190" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+          <text x="636" y="44" font-weight="700" fill="#1f2328">Legend</text>
+          <circle cx="644" cy="64" r="8" fill="url(#gRed)"/><text x="660" y="68">Closed for fraud</text>
+          <circle cx="644" cy="88" r="8" fill="url(#gOrange)"/><text x="660" y="92">Related seller (scored)</text>
+          <circle cx="644" cy="112" r="8" fill="url(#gBlue)"/><text x="660" y="116">Recently linked seller</text>
+          <circle cx="644" cy="136" r="8" fill="url(#gGrey)"/><text x="660" y="140">Other sellers</text>
+          <line x1="634" y1="160" x2="654" y2="160" stroke="#e07f14" stroke-width="3" stroke-linecap="round"/><text x="660" y="164">Recent link</text>
+          <line x1="634" y1="184" x2="654" y2="184" stroke="#c3cfdc" stroke-width="1.6" stroke-dasharray="5 4"/><text x="660" y="188">Older link</text>
+          <text x="636" y="204" font-size="11" fill="#8c959f">Scores are illustrative</text>
+        </g>
 
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/Intel.png" alt="prl" width="160" height="160"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://www.intel.in/content/www/in/en/homepage.html">
-                  <papertitle>Software Engineer Research Intern</papertitle>
-                </a></p>
-                <br> May 2019 - August 2019 (Bellevue,Seattle)                
-                  <p> I worked on post-training quantization of ONNX, Tensorflow DL models and Computational Graph Optimization on Onnxruntime.
-                </p>
-              </p>
-              <p>
-                </a></p>
-                <br> May 2018 - August 2018 (Bellevue,Seattle)                
-                  <p> I explored optimization opportunities of .NET Core Garbage Collection and implemented PoC (Proof of Concept) prototypes. The prototypes were then verified against different workloads.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
+        <!-- caption -->
+        <text x="620" y="245" font-family="Lato, sans-serif" font-size="12" fill="#57606a">Nodes = sellers</text>
+        <text x="620" y="263" font-family="Lato, sans-serif" font-size="12" fill="#57606a">Edges = shared details, with time</text>
+        <text x="620" y="281" font-family="Lato, sans-serif" font-size="12" fill="#57606a">Graph size: millions of nodes</text>
+      </svg>
+      <div class="flow">
+        <span class="step">Time-stamped seller graph</span><span class="arrow">&rarr;</span>
+        <span class="step">Temporal graph network (self-supervised link prediction)</span><span class="arrow">&rarr;</span>
+        <span class="step">Seller embeddings + graph features</span><span class="arrow">&rarr;</span>
+        <span class="step">Risk classifier</span><span class="arrow">&rarr;</span>
+        <span class="step">Risk score for each related seller</span>
+      </div>
+      <ul>
+        <li><b>Why a temporal graph.</b> The earlier model was a random forest on static, one-hop features (seller &rarr; shared detail &rarr; seller). It was precise but caught few accounts, and usually only after the fraud had happened. Static embeddings such as Node2Vec or DeepWalk also miss the order and timing of events, which is where the signal is.</li>
+        <li><b>How the embeddings are learned.</b> I trained a Temporal Graph Network (TGN) without labels, by predicting which real edges appear next against random ones. Each seller keeps a memory that a GRU updates with every new event, and temporal graph attention over recent neighbors turns that memory into an up-to-date embedding.</li>
+        <li><b>How risk is predicted.</b> A LightGBM classifier uses the embeddings plus graph features (such as node degree and event counts) to score each related seller. The model looks at six months of graph history and predicts status three months ahead. Training data is imbalanced, so low-degree normal sellers are under-sampled.</li>
+        <li><b>Results.</b> ROC AUC improved by 21% and PR AUC by 18% over the static-linkage baseline. The model runs daily in three regions, scores millions of seller pairs a day, and drives automated enforcement with appeals reviewed by investigators.</li>
+        <li><b>What the embeddings show.</b> Following one risky seller event by event, its embedding starts in a low-risk area and moves into a risky area as new links appear, before any abuse is visible. The model sees the trajectory, not only the current snapshot.</li>
+      </ul>
+      <details class="example">
+        <summary>Example: why timing matters (illustrative)</summary>
+        <p>Two sellers are each linked to an account that was just closed.</p>
+        <ul>
+          <li><b>Seller 1</b> shares an address with it, a link made two years ago, and nothing has changed since. A static one-hop rule and the temporal model both rate it low risk.</li>
+          <li><b>Seller 2</b> started sharing a credit card with it last week, and this week shares an email and a phone number with two more accounts that are also connected to the closed one. A static rule sees &ldquo;one shared detail&rdquo;, the same as Seller 1. The temporal model sees a burst of new links that leads back to the closed account, and rates Seller 2 high risk before it lists anything.</li>
+        </ul>
+      </details>
+    </div>
 
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/TCG_Digital.png" alt="prl" width="160" height="160"></td>
-            <td width="75%" valign="top">
-              <p>
-                <a href="https://www.tcg-digital.com/">
-                  <papertitle>Software Developer</papertitle>
-                </a></p>
-                <br> July 2015 - June 2017 (Salt Lake,Kolkata)                
-                  <p> I was a core developer for two different projects. I designed and developed a B2B Travel Search Engine. I was responsible for implementing middleware services and integrating those with the front end. For the second project, I designed & implemented an intelligence software to retrieve, analyze, transform and report data for business intelligence. It allows users to create different dashboards using its own customizable visualization. It also features advanced analytics concepts like data modelling, forecasting, & determining product affinity.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
+  </section>
 
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-            <td>
-              <heading>Talks</heading>
-            </td>
-          </tr>
-        </table>
-        <table width="100%" align="center" border="0" cellpadding="20">
-        	<tr>
-            <td width="25%"><img src="images/ASE-2019.jpg" alt="pacman" width="160" height="260"></td>
-            <td width="75%" valign="center">
-              <p>
-                <a href="https://esec-fse19.ut.ee">
-                  <papertitle>ASE 2019</papertitle>
-                </a></p>                                
-                  <p> I attended the 34th IEEE/ACM International Conference on <strong><a href="https://2019.ase-conferences.org/"> Automated Software Engineering (ASE 2019) </a></strong> in San Diego, California. I presented a poster on the <strong><a href="https://2019.ase-conferences.org/track/ase-2019-Late-Breaking-Results?track=ASE%20Late%20Breaking%20Results"> Late Breaking Results </a></strong> Section. The poster is about the short paper I submitted <strong><a href="https://arxiv.org/abs/1905.05786"> Software Engineering for Fairness: A Case Study with Hyperparameter Optimization </a></strong>.
-                </p>
-              </p>
-            </td>
-          </tr>
-          <tr>
-            <td width="25%"><img src="images/ESEC_FSE.jpg" alt="pacman" width="160" height="260"></td>
-            <td width="75%" valign="center">
-              <p>
-                <a href="https://esec-fse19.ut.ee">
-                  <papertitle>ESEC/FSE 2019</papertitle>
-                </a></p>                                
-                  <p> I attended the 27th ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering <strong><a href="https://esec-fse19.ut.ee" >ESEC/FSE 2019 </a></strong> in Tallinn, Estonia and presented two papers there. The first paper <strong><a href="https://arxiv.org/abs/1905.07019" >TERMINATOR: Better Automated UI Test Case Prioritization </a></strong> is related to Testcase prioritization  and second paper <strong><a href="https://arxiv.org/abs/1905.06390" >Predicting Breakdowns in Cloud Services (with SPIKE) </a></strong>  is related to Cloud Computing.
-                </p>
-              </p>
-            </td>
-          </tr>
-        </table>
+  <!-- ===================== PUBLICATIONS ===================== -->
+  <section id="publications">
+    <h2>Publications</h2>
 
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-            <td>
-              <heading>TA Experience</heading>
-            </td>
-          </tr>
-        </table>
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/pacman.jpg" alt="pacman" width="160" height="160"></td>
-            <td width="75%" valign="center">
-              <p>
-                <a >
-                  <papertitle>CSC230 - Fall 2017 (C and Software Tools)</papertitle>
-                </a>
-                <br>
-                <br>
-                <a >
-                  <papertitle>CSC326 - Spring 2018 (Software Engineering)</papertitle>
-                </a>
-                <br>
-                <br>
-                <a >
-                  <papertitle>CSC520 - Fall 2018 (Artificial Intelligence)</papertitle>
-                </a>
-                <br>
-              </p>
-            </td>
-          </tr>
-        </table>
+    <div class="pub">
+      <div class="thumb t1">Will It Flip?<small>single-run flip detection</small></div>
+      <div>
+        <a class="papertitle" href="https://arxiv.org/abs/2612.41823">Will It Flip? Single-Run Detection of Answer Flips in Greedy LLM Inference</a><span class="badge new">2026</span><br>
+        Qitao Tan, KL Navaneet, <b>Joymallya Chakraborty</b>, Kushal Kumar, Nicolas Dormont, Abhishek Dan, Vidit Bansal<br>
+        <span class="venue">arXiv 2026 &middot; NeurIPS 2026 Workshop</span>
+        <p>Greedy decoding with a batched LLM server does not always return the same answer: batching changes floating-point reduction order, and near-tied
+        tokens can flip. We predict, from a single run, which answers would change if the query were run again. A probe on the final hidden state works best;
+        re-running only the flagged questions with batch-invariant kernels halves the mean flip probability at 17% added latency.</p>
+      </div>
+    </div>
 
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-            <td>
-              <heading>Professional Service</heading>
-            </td>
-          </tr>
-        </table>
-        <table width="100%" align="center" border="0" cellpadding="20">
-          <tr>
-            <td width="25%"><img src="images/reviewer.png" alt="pacman" width="160" height="160"></td>
-            <td width="75%" valign="center">
-              <p>
-                <a >
-                  <papertitle>Empirical Software Engineering (Reviewer)</papertitle>
-                </a>
-                <br>
-                <br>
-                <a >
-                  <papertitle>IEEE Transactions on Software Engineering (Reviewer)</papertitle>
-                </a>
-                <br>
-                <br>
-                <a >
-                  <papertitle>Automated Software Engineering (Reviewer)</papertitle>
-                </a>
-                <br>
-                <br>
-                <a >
-                  <papertitle>ACM Transactions on Software Engineering and Methodology (Reviewer)</papertitle>
-                </a>
-                <br>
-                <br>
-                <a >
-                  <papertitle>Fairware'22 & Fairware'23 (Program Committee)</papertitle>
-                </a>
-              </p>
-            </td>
-          </tr>
-        </table>
+    <div class="pub">
+      <div class="thumb t2">Visual Tokens on Demand<small>9&times; fewer visual tokens</small></div>
+      <div>
+        <a class="papertitle" href="https://arxiv.org/abs/2610.18858">Visual Tokens on Demand: Visual Budgeting for Scalable and Efficient Multi-Image Reasoning in Multimodal LLMs</a><span class="badge new">2026</span><br>
+        Aimon Rahman, <b>Joymallya Chakraborty</b>, Vidit Bansal, Abhishek Dan<br>
+        <span class="venue">arXiv 2026</span>
+        <p>mmVB is a plug-and-play module that gives each image a query-conditioned token budget using cross-image context, with only 1.6M trainable parameters
+        and no retraining of the base model. It cuts visual tokens by 9&times;, gives 5&times; faster time-to-first-token and 7&times; fewer prefill FLOPs,
+        and keeps 94.4% of full-resolution accuracy across eight multi-image benchmarks.</p>
+      </div>
+    </div>
 
-        <hr noshade>
-        <div >
-        	<div align="center"> <a href="https://clustrmaps.com/site/1asb5" title="Visit tracker"><img src="https://www.clustrmaps.com/map_v2.png?d=In7w9vnUaam1Bikfa9TateAkSm3oGsdBFKt-0jvmDBM&cl=ffffff"></a></div>        	
-	  		<div text-align="center">
-	    	<font size="2" text-align="center"><a href="https://people.eecs.berkeley.edu/~barron/"> Website Template Credits </a>Last updated: 03/22/2023	</font>
-	  	</div>
-		</div>
-        </td>
-    </tr>
-  </table>           
+    <div class="pub">
+      <img src="images/llm.png" alt="DetoxBench">
+      <div>
+        <a class="papertitle" href="https://www.amazon.science/publications/detoxbench-benchmarking-large-language-models-for-multitask-fraud-abuse-detection">DetoxBench: Benchmarking Large Language Models for Multitask Fraud &amp; Abuse Detection</a><br>
+        <b>Joymallya Chakraborty</b>, Wei Xia, Anirban Majumder, Dan Ma, Naveed Janvekar<br>
+        <span class="venue">KDD 2024</span>
+        <p>A benchmark suite for LLMs on spam, hate speech, misogyny and other fraud and abuse tasks. Models do well on single tasks but struggle where nuanced pragmatic reasoning is needed.</p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img src="images/ACM_AWARD.png" alt="ACM award">
+      <div>
+        <a class="papertitle" href="https://dl.acm.org/doi/10.1145/3468264.3468537">Bias in Machine Learning Software: Why? How? What to do?</a><span class="badge">ACM SIGSOFT Distinguished Paper</span><br>
+        <b>Joymallya Chakraborty</b>, Suvodeep Majumder, Tim Menzies<br>
+        <span class="venue">ESEC/FSE 2021</span>
+        <p>The root causes of bias are prior decisions about which data is selected and how it is labeled. Fair-SMOTE removes biased labels and rebalances internal distributions, reducing bias while improving recall and F1.</p>
+      </div>
+    </div>
+
+    <details class="older">
+      <summary>Show earlier publications (2018 &ndash; 2022)</summary>
+
+      <div class="pub">
+        <img src="images/FairMask.jpg" alt="FairMask">
+        <div>
+          <a class="papertitle" href="https://ieeexplore.ieee.org/abstract/document/9951398">FairMask: Better Fairness via Model-based Rebalancing of Protected Attributes</a><br>
+          Kewen Peng, <b>Joymallya Chakraborty</b>, Tim Menzies<br>
+          <span class="venue">IEEE TSE 2022</span>
+          <p>Represents protected attributes with models learned from the other variables, then relabels them at test time to offset biased predictions, improving group and individual fairness.</p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/fairness_metrics.png" alt="Fairness metrics">
+        <div>
+          <a class="papertitle" href="https://dl.acm.org/doi/10.1145/3585006">Fair Enough: Searching for Sufficient Measures of Fairness</a><br>
+          Suvodeep Majumder, <b>Joymallya Chakraborty</b>, Gina R Bai, Kathryn T Stolee, Tim Menzies<br>
+          <span class="venue">ACM TOSEM</span>
+          <p>Shows that 26 classification fairness metrics cluster into seven groups, so it is neither necessary nor possible to satisfy them all.</p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/SSL.png" alt="Fair-SSL">
+        <div>
+          <a class="papertitle" href="https://dl.acm.org/doi/abs/10.1145/3524491.3527305">Fair-SSL: Building fair ML Software with less data</a><br>
+          <b>Joymallya Chakraborty</b>, Suvodeep Majumder, Huy Tu<br>
+          <span class="venue">ICSE 2022 (FairWare)</span>
+          <p>Uses semi-supervised pseudo-labeling from 10% labeled data to build fair classifiers.</p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Fair-knn.png" alt="Fair kNN">
+        <div>
+          <a class="papertitle" href="https://ieeexplore.ieee.org/document/9286091">Making Fair ML Software using Trustworthy Explanation</a><br>
+          <b>Joymallya Chakraborty</b>, Kewen Peng, Tim Menzies<br>
+          <span class="venue">ASE 2020 (NIER)</span>
+          <p>A k-nearest-neighbor method that finds the underlying bias of black-box models more reliably than instance-based explainers such as LIME.</p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Fairway.png" alt="Fairway">
+        <div>
+          <a class="papertitle" href="https://dl.acm.org/doi/abs/10.1145/3368089.3409697">Fairway: A way to build fair ML Software</a><br>
+          <b>Joymallya Chakraborty</b>, Suvodeep Majumder, Zhe Yu, Tim Menzies<br>
+          <span class="venue">ESEC/FSE 2020</span>
+          <p>Combines pre-processing and in-processing to remove ethical bias from training data and the trained model with little loss of predictive performance.</p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Bias.jpg" alt="Hyperparameter optimization for fairness">
+        <div>
+          <a class="papertitle" href="https://arxiv.org/abs/1905.05786">Software Engineering for Fairness: A Case Study with Hyperparameter Optimization</a><br>
+          <b>Joymallya Chakraborty</b>, Tianpei Xia, Fahmid M. Fahid, Tim Menzies<br>
+          <span class="venue">ASE 2019 (LBR)</span>
+          <p>Making fairness a goal of hyperparameter optimization keeps predictive power while producing fairer results.</p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/LN.jpg" alt="SPIKE">
+        <div>
+          <a class="papertitle" href="https://dl.acm.org/doi/abs/10.1145/3338906.3340450">Predicting Breakdowns in Cloud Services (with SPIKE)</a><br>
+          Jianfeng Chen, <b>Joymallya Chakraborty</b>, Tim Menzies, Philip Clark, Kevin Haverlock, Snehit Cherian<br>
+          <span class="venue">ESEC/FSE 2019</span>
+          <p>A data mining tool that predicts web-service breakdowns half an hour ahead.</p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/social_model.png" alt="Heroes">
+        <div>
+          <a class="papertitle" href="https://arxiv.org/abs/1904.09954">Why Software Projects need Heroes</a><br>
+          Suvodeep Majumder, <b>Joymallya Chakraborty</b>, Amritanshu Agrawal, Tim Menzies<br>
+          <p>A study of 1100+ GitHub projects showing that &ldquo;hero&rdquo; developers are a useful part of modern open source projects.</p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Gender_Bias.png" alt="Gender bias on GitHub">
+        <div>
+          <a class="papertitle" href="https://ai.google/research/pubs/pub47860">Measuring the Effects of Gender Bias on GitHub</a><br>
+          Nasif Imtiaz, Justin Middleton, <b>Joymallya Chakraborty</b>, Neill Robson, Gina Bai, Emerson Murphy-Hill<br>
+          <span class="venue">ICSE 2019</span>
+          <p>Tests four gender-bias effects on GitHub; effects are largely invisible on the platform, but women concentrate their work in fewer places.</p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Spanning_Tree.png" alt="Spanning trees">
+        <div>
+          <a class="papertitle" href="https://link.springer.com/article/10.1007/s40747-018-0079-7">Algorithms for generating all possible spanning trees of a simple undirected connected graph: an extensive review</a><br>
+          Maumita Chakraborty, Sumon Chowdhury, <b>Joymallya Chakraborty</b>, Ranjan Mehera, Rajat Kumar Pal<br>
+          <span class="venue">Complex &amp; Intelligent Systems (Springer) 2018</span>
+          <p>A survey and experimental comparison of algorithms for generating all spanning trees of a graph.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="tl">
+      <div class="tl-item">
+        <h3>Senior Applied Scientist, Catalog Science &middot; Amazon</h3>
+        <div class="sub">January 2026 &ndash; present &middot; Seattle, WA</div>
+        <p>Multimodal LLM systems for product identity and matching across 10+ marketplaces.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Applied Scientist II, Fraud &amp; Abuse Prevention &middot; Amazon</h3>
+        <div class="sub">May 2022 &ndash; December 2025 &middot; Seattle, WA</div>
+        <p>GenAI agents for bad-actor detection, temporal GNNs for seller risk, and production risk classifiers.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Applied Scientist Intern &middot; Amazon</h3>
+        <div class="sub">May 2021 &ndash; August 2021 &middot; Seattle, WA</div>
+        <p>Abuse Prevention Science: emerging abuse on product detail pages.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Ph.D. Research Intern &middot; IBM T.J. Watson Research</h3>
+        <div class="sub">June 2020 &ndash; August 2020 &middot; Yorktown Heights, NY</div>
+        <p>State management and persistence for <a href="https://www.ibm.com/cloud/blog/announcements/ibm-mono2micro">Mono2Micro</a>, which converts monoliths to microservices.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Software Engineering Research Intern &middot; Intel</h3>
+        <div class="sub">Summers 2018 and 2019 &middot; Bellevue, WA</div>
+        <p>2019: post-training quantization and computational graph optimization of deep learning models on ONNX Runtime and TensorFlow (ResNet50). 2018: .NET Core garbage collection optimization prototypes.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Software Developer &middot; TCG Digital</h3>
+        <div class="sub">July 2015 &ndash; June 2017 &middot; Kolkata, India</div>
+        <p>A B2B travel search engine and a business intelligence platform with custom dashboards and forecasting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MENTORING / TALKS / SERVICE ===================== -->
+  <section id="more">
+    <h2>Mentoring, Talks &amp; Service</h2>
+    <div class="two-col">
+      <div>
+        <h3>Mentees</h3>
+        <ul class="plain">
+          <li>Kewen Peng &mdash; Research Scientist, Meta (<a href="https://www.linkedin.com/in/kewen-peng-63093b200">LinkedIn</a>)</li>
+          <li>Weiwei Gu &mdash; Ph.D. Candidate, Arizona State University (<a href="https://weiweigu1998.github.io/">Website</a>)</li>
+          <li>Qitao Tan &mdash; Ph.D. Candidate, University of Georgia (<a href="https://www.linkedin.com/in/qitao-tan-524186277">LinkedIn</a>)</li>
+          <li>Avinash Kumar &mdash; Ph.D. Candidate, UT Austin (<a href="https://www.linkedin.com/in/avinkumar2020">LinkedIn</a>)</li>
+          <li>Mina Kambar
+ &mdash; Applied Scientist, Amazon (<a href="https://www.linkedin.com/in/mina-esmail-zadeh-nojoo-kambar-a92667122/">LinkedIn</a>)</li>
+        </ul>
+        <h3 style="margin-top:16px">Teaching (NC State)</h3>
+        <ul class="plain">
+          <li>CSC520 Artificial Intelligence, Fall 2018</li>
+          <li>CSC326 Software Engineering, Spring 2018</li>
+          <li>CSC230 C and Software Tools, Fall 2017</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Talks</h3>
+        <ul class="plain">
+          <li>AMLC 2026 (Amazon Machine Learning Conference, internal) &mdash; LLM uncertainty</li>
+          <li>AMLC 2024 (Amazon Machine Learning Conference, internal) &mdash; Temporal graph networks for seller fraud detection</li>
+          <li>KDD 2024 GenAI Evaluation workshop &mdash; DetoxBench</li>
+          <li>ICSE 2022 FairWare &mdash; Fair-SSL</li>
+          <li>ESEC/FSE 2021 &mdash; Bias in ML Software</li>
+          <li>ESEC/FSE 2020 &mdash; Fairway; ASE 2020 NIER &mdash; Trustworthy Explanation</li>
+          <li>ESEC/FSE 2019 (Tallinn) &mdash; <a href="https://arxiv.org/abs/1905.07019">TERMINATOR</a> and <a href="https://arxiv.org/abs/1905.06390">SPIKE</a></li>
+          <li>ASE 2019 (San Diego) &mdash; poster, fairness with hyperparameter optimization</li>
+        </ul>
+        <h3 style="margin-top:16px">Professional service</h3>
+        <ul class="plain">
+          <li>Reviewer: NeurIPS, KDD, Empirical Software Engineering, IEEE TSE, Automated Software Engineering, ACM TOSEM</li>
+          <li>Program Committee: WAM 2023; FairWare 2022 &amp; 2023</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><a href="https://clustrmaps.com/site/1asb5" title="Visit tracker"><img src="https://www.clustrmaps.com/map_v2.png?d=In7w9vnUaam1Bikfa9TateAkSm3oGsdBFKt-0jvmDBM&amp;cl=ffffff" alt="Visitor map" width="160"></a></div>
+    <div>Original layout inspired by <a href="https://people.eecs.berkeley.edu/~barron/">Jon Barron's template</a> &middot; Last updated: December 2026</div>
+  </footer>
+
+</div>
 </body>
-
 </html>
